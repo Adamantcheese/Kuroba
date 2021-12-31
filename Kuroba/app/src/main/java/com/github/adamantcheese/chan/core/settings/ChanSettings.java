@@ -55,6 +55,12 @@ import static com.github.adamantcheese.chan.utils.AndroidUtils.isConnected;
 import static com.github.adamantcheese.chan.utils.AndroidUtils.postToEventBus;
 import static java.util.concurrent.TimeUnit.MINUTES;
 
+import okhttp3.Authenticator;
+import okhttp3.Credentials;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.Route;
+
 /**
  * This settings class is for all persistable settings that should be saved as preferences. Note that all settings in here
  * will be exported when a backup is exported; for persistable application data that SHOULDN'T be exported, use
@@ -170,6 +176,7 @@ public class ChanSettings {
     //endregion
 
     public static Proxy proxy;
+    public static Authenticator proxyAuthenticator;
     private static final String sharedPrefsFile = "shared_prefs/" + BuildConfig.APPLICATION_ID + "_preferences.xml";
 
     //region Declarations
@@ -464,9 +471,18 @@ public class ChanSettings {
                         InetSocketAddress.createUnresolved(proxyAddress.get(), proxyPort.get())
                 )
                         : null;
+                proxyAuthenticator = new Authenticator() {
+                    public Request authenticate(Route route, Response response) throws IOException {
+                        String credential = Credentials.basic(proxyUser.get(), proxyPassword.get());
+                        return response.request().newBuilder()
+                                .header("Proxy-Authorization", credential)
+                                .build();
+                    }
+                };
             } catch (Exception e) {
                 Logger.e("ChanSettings Proxy", "Failed to set up proxy! Using to OkHttp's default.", e);
                 proxy = null;
+                proxyAuthenticator = null;
             }
             //endregion
 
