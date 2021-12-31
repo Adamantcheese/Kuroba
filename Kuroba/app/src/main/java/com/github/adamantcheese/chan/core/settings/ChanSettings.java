@@ -272,6 +272,8 @@ public class ChanSettings {
     public static final BooleanSetting proxyEnabled;
     public static final StringSetting proxyAddress;
     public static final IntegerSetting proxyPort;
+    public static final StringSetting proxyUser;
+    public static final StringSetting proxyPassword;
     public static final OptionsSetting<ProxyMode> proxyType;
     //endregion
 
@@ -453,6 +455,8 @@ public class ChanSettings {
             proxyEnabled = new BooleanSetting(p, "preference_proxy_enabled", false);
             proxyAddress = new StringSetting(p, "preference_proxy_address", "");
             proxyPort = new IntegerSetting(p, "preference_proxy_port", 80);
+            proxyUser = new StringSetting(p, "preference_proxy_user", "");
+            proxyPassword = new StringSetting(p, "preference_proxy_password", "");
             proxyType = new OptionsSetting<>(p, "preference_proxy_type", ProxyMode.class, ProxyMode.HTTP);
             try {
                 proxy = proxyEnabled.get()
