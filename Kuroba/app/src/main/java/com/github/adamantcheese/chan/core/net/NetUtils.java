@@ -88,6 +88,7 @@ public class NetUtils {
                             : Collections.singletonList(HTTP_1_1))
                     .dns(new DnsSelector(ChanSettings.okHttpAllowIpv6.get() ? SYSTEM : IPV4_ONLY))
                     .proxy(ChanSettings.proxy)
+                    .proxyAuthenticator(ChanSettings.proxyAuthenticator)
                     .cookieJar(new WebviewSyncCookieManager(new PersistentCookieJar(new SetCookieCache(),
                             new SharedPrefsCookiePersistor(getAppContext())
                     )))
