@@ -476,8 +476,9 @@ Enabled filters have priority from top to bottom in your list. Filter precedence
 
     <!-- Behavior proxy group -->
     <string name="setting_proxy_port">Proxy server port</string>
-    <string name="setting_proxy_user">Proxy user (optional)</string>
-    <string name="setting_proxy_password">Proxy password (optional)</string>
+    <string name="setting_proxy_auth_enabled">Proxy Basic Authentication</string>
+    <string name="setting_proxy_user">Proxy user</string>
+    <string name="setting_proxy_password">Proxy password</string>
     <string name="setting_proxy_type">Proxy type</string>
 
     <!-- Media -->
