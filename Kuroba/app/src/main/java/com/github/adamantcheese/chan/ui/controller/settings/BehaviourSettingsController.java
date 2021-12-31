@@ -67,6 +67,8 @@ public class BehaviourSettingsController
     private BooleanSettingView proxyEnabledSetting;
     private PrimitiveSettingView<String> proxyAddressSetting;
     private PrimitiveSettingView<Integer> proxyPortSetting;
+    private PrimitiveSettingView<String> proxyUserSetting;
+    private PrimitiveSettingView<String> proxyPasswordSetting;
     private ListSettingView<ProxyMode> proxyTypeSetting;
 
     public BehaviourSettingsController(Context context) {
@@ -80,6 +82,8 @@ public class BehaviourSettingsController
 
         proxyAddressSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyPortSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyUserSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyPasswordSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyTypeSetting.setEnabled(ChanSettings.proxyEnabled.get());
     }
 
@@ -308,6 +312,22 @@ public class BehaviourSettingsController
                     }
             ));
 
+            proxyUserSetting = proxy.add(new PrimitiveSettingView<>(this,
+                    ChanSettings.proxyUser,
+                    R.string.setting_proxy_user,
+                    R.string.setting_proxy_user,
+                    null,
+                    new StringLimitCallback()
+            ));
+
+            proxyPasswordSetting = proxy.add(new PrimitiveSettingView<>(this,
+                    ChanSettings.proxyPassword,
+                    R.string.setting_proxy_password,
+                    R.string.setting_proxy_password,
+                    null,
+                    new StringLimitCallback()
+            ));
+
             List<ListSettingView.Item<ProxyMode>> proxyTypes = new ArrayList<>();
             for (ProxyMode type : ProxyMode.values()) {
                 proxyTypes.add(new ListSettingView.Item<>(type.name().toUpperCase(), type));
@@ -326,6 +346,8 @@ public class BehaviourSettingsController
     private void updateProxySettings() {
         proxyAddressSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyPortSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyUserSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyPasswordSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyTypeSetting.setEnabled(ChanSettings.proxyEnabled.get());
     }
 
