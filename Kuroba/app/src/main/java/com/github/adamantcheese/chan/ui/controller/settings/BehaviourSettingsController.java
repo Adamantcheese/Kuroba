@@ -67,6 +67,7 @@ public class BehaviourSettingsController
     private BooleanSettingView proxyEnabledSetting;
     private PrimitiveSettingView<String> proxyAddressSetting;
     private PrimitiveSettingView<Integer> proxyPortSetting;
+    private BooleanSettingView proxyAuthEnabledSetting;
     private PrimitiveSettingView<String> proxyUserSetting;
     private PrimitiveSettingView<String> proxyPasswordSetting;
     private ListSettingView<ProxyMode> proxyTypeSetting;
@@ -82,8 +83,9 @@ public class BehaviourSettingsController
 
         proxyAddressSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyPortSetting.setEnabled(ChanSettings.proxyEnabled.get());
-        proxyUserSetting.setEnabled(ChanSettings.proxyEnabled.get());
-        proxyPasswordSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyAuthEnabledSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyUserSetting.setEnabled(ChanSettings.proxyAuthEnabled.get()&&ChanSettings.proxyEnabled.get());
+        proxyPasswordSetting.setEnabled(ChanSettings.proxyAuthEnabled.get()&&ChanSettings.proxyEnabled.get());
         proxyTypeSetting.setEnabled(ChanSettings.proxyEnabled.get());
     }
 
@@ -91,7 +93,7 @@ public class BehaviourSettingsController
     public void onPreferenceChange(SettingView item) {
         super.onPreferenceChange(item);
 
-        if (item == proxyEnabledSetting) {
+        if (item == proxyEnabledSetting || item == proxyAddressSetting) {
             updateProxySettings();
         }
     }
@@ -312,6 +314,12 @@ public class BehaviourSettingsController
                     }
             ));
 
+            proxyAuthEnabledSetting = proxy.add(new BooleanSettingView(this,
+                    ChanSettings.proxyAuthEnabled,
+                    R.string.setting_proxy_auth_enabled,
+                    R.string.empty
+            ));
+
             proxyUserSetting = proxy.add(new PrimitiveSettingView<>(this,
                     ChanSettings.proxyUser,
                     R.string.setting_proxy_user,
@@ -346,8 +354,9 @@ public class BehaviourSettingsController
     private void updateProxySettings() {
         proxyAddressSetting.setEnabled(ChanSettings.proxyEnabled.get());
         proxyPortSetting.setEnabled(ChanSettings.proxyEnabled.get());
-        proxyUserSetting.setEnabled(ChanSettings.proxyEnabled.get());
-        proxyPasswordSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyAuthEnabledSetting.setEnabled(ChanSettings.proxyEnabled.get());
+        proxyUserSetting.setEnabled(ChanSettings.proxyAuthEnabled.get()&&ChanSettings.proxyEnabled.get());
+        proxyPasswordSetting.setEnabled(ChanSettings.proxyAuthEnabled.get()&&ChanSettings.proxyEnabled.get());
         proxyTypeSetting.setEnabled(ChanSettings.proxyEnabled.get());
     }
 
