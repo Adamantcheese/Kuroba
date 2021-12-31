@@ -93,7 +93,7 @@ public class BehaviourSettingsController
     public void onPreferenceChange(SettingView item) {
         super.onPreferenceChange(item);
 
-        if (item == proxyEnabledSetting || item == proxyAddressSetting) {
+        if (item == proxyEnabledSetting || item == proxyAuthEnabledSetting) {
             updateProxySettings();
         }
     }
