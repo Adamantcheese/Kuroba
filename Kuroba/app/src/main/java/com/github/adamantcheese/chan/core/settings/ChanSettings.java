@@ -492,7 +492,13 @@ public class ChanSettings {
             } catch (Exception e) {
                 Logger.e("ChanSettings Proxy", "Failed to set up proxy! Using to OkHttp's default.", e);
                 proxy = null;
-                proxyAuthenticator = null;
+                proxyAuthenticator = new Authenticator() {
+                    @Nullable
+                    @Override
+                    public Request authenticate(@Nullable Route route, @NonNull Response response) throws IOException {
+                        return null;
+                    }
+                };
             }
             //endregion
 
