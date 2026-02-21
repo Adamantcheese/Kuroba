@@ -4,11 +4,12 @@ apply plugin: 'de.undercouch.download'
 
 android {
     // !!! IMPORTANT !!!
-    // When changing any of the following: compileSdkVersion, targetSdkVersion, buildToolsVersion
+    // When changing any of the following: compileSdk, targetSdk, buildToolsVersion
     // don't forget to also update the github workflow
     // !!! IMPORTANT !!!
 
-    compileSdkVersion 33
+    namespace 'com.github.adamantcheese.chan'
+    compileSdk 34
 
     def getCommitHash = { ->
         def stdout = new ByteArrayOutputStream()
@@ -20,8 +21,8 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 32
+        minSdk 21
+        targetSdk 34
 
         /**
          * ------------------------------------------------------------
@@ -37,8 +38,8 @@ android {
         //or if there are big application level changes like tearing out/adding major features
         //bump the PATCH (ZZ) version otherwise, for anything small
         int major = 4
-        int minor = 13
-        int patch = 6
+        int minor = 14
+        int patch = 0
 
         /**
          * ------------------------------------------------------------
@@ -78,9 +79,10 @@ android {
         versionName "v" + major + "." + minor + "." + patch
 
         buildConfigField "String", "COMMIT_HASH", "\"" + getCommitHash() + "\""
+    }
 
-        renderscriptTargetApi 21
-        renderscriptSupportModeEnabled true
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
@@ -91,9 +93,9 @@ android {
 
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
-        freeCompilerArgs = ["-Xallow-result-return-type"]
     }
-    packagingOptions {
+
+    packaging {
         jniLibs {
             excludes += ['META-INF/*']
         }
@@ -102,8 +104,7 @@ android {
         }
     }
 
-
-    flavorDimensions "default"
+    flavorDimensions += "default"
 
     productFlavors {
         stable {
@@ -148,16 +149,6 @@ android {
     }
 
     buildTypes {
-        applicationVariants.all { variant ->
-            variant.outputs.all {
-                android.productFlavors.all { flavor ->
-                    if (flavor.name == variant.flavorName) {
-                        outputFileName = flavor.manifestPlaceholders.get("appName").toString() + ".apk"
-                    }
-                }
-            }
-        }
-
         release {
             /*
             If you want to sign releases without using "Generate Signed APK", make a file in app/keys.properties with the following content:
@@ -219,6 +210,17 @@ android {
             debuggable true
         }
     }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            android.productFlavors.all { flavor ->
+                if (flavor.name == variant.flavorName) {
+                    outputFileName = flavor.manifestPlaceholders.get("appName").toString() + ".apk"
+                }
+            }
+        }
+    }
+
     lint {
         abortOnError false
         disable 'UseSwitchCompatOrMaterialCode'
@@ -272,12 +274,14 @@ dependencies {
 }
 
 task downloadArchives {
-    try {
-        download {
-            src 'https://4chenz.github.io/archives.json/archives.json'
-            dest projectDir.path + File.separator + "src" + File.separator + "main" + File.separator + "assets"
+    doLast {
+        try {
+            download.run {
+                src 'https://4chenz.github.io/archives.json/archives.json'
+                dest projectDir.path + File.separator + "src" + File.separator + "main" + File.separator + "assets"
+            }
+        } catch (Exception ignored) {
         }
-    } catch (Exception ignored) {
     }
 }
 preBuild.dependsOn downloadArchives

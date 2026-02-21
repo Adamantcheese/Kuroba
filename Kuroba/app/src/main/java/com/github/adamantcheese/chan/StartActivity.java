@@ -79,7 +79,7 @@ import kotlin.jvm.functions.Function1;
 
 public class StartActivity
         extends AppCompatActivity
-        implements NfcAdapter.CreateNdefMessageCallback, FSAFActivityCallbacks, DefaultLifecycleObserver {
+        implements FSAFActivityCallbacks, DefaultLifecycleObserver {
     private static final String STATE_KEY = "chan_state";
 
     private final Stack<Controller> stack = new Stack<>();
@@ -142,11 +142,6 @@ public class StartActivity
 
         setContentView(drawerController.view);
         pushController(drawerController);
-
-        NfcAdapter adapter = NfcAdapter.getDefaultAdapter(this);
-        if (adapter != null) {
-            adapter.setNdefPushMessageCallback(this, this);
-        }
 
         setupFromStateOrFreshLaunch(savedInstanceState);
         updateManager.autoUpdateCheck();
@@ -396,35 +391,6 @@ public class StartActivity
             }
 
             outState.putParcelable(STATE_KEY, new ChanState(board.clone(), thread.clone()));
-        }
-    }
-
-    @Override
-    public NdefMessage createNdefMessage(NfcEvent event) {
-        Controller threadController = null;
-        if (drawerController.childControllers.get(0) instanceof DoubleNavigationController) {
-            SplitNavigationController splitNavigationController =
-                    (SplitNavigationController) drawerController.childControllers.get(0);
-            if (splitNavigationController.rightController instanceof NavigationController) {
-                NavigationController rightNavigationController =
-                        (NavigationController) splitNavigationController.rightController;
-                for (Controller controller : rightNavigationController.childControllers) {
-                    if (controller instanceof NfcAdapter.CreateNdefMessageCallback) {
-                        threadController = controller;
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (threadController == null) {
-            threadController = mainNavigationController.getTop();
-        }
-
-        if (threadController instanceof NfcAdapter.CreateNdefMessageCallback) {
-            return ((NfcAdapter.CreateNdefMessageCallback) threadController).createNdefMessage(event);
-        } else {
-            return null;
         }
     }
 

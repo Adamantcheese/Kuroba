@@ -4,7 +4,6 @@ import static android.graphics.Bitmap.CompressFormat.JPEG;
 import static android.graphics.Bitmap.CompressFormat.PNG;
 import static android.graphics.Bitmap.CompressFormat.WEBP;
 import static com.github.adamantcheese.chan.core.di.AppModule.getCacheDir;
-import static com.github.adamantcheese.chan.core.repository.BitmapRepository.rs;
 import static com.github.adamantcheese.chan.utils.AndroidUtils.getRes;
 
 import android.content.Context;
@@ -16,7 +15,6 @@ import android.util.Base64;
 import androidx.annotation.*;
 import androidx.core.util.Pair;
 import androidx.exifinterface.media.ExifInterface;
-import androidx.renderscript.*;
 
 import com.github.adamantcheese.chan.R;
 import com.github.adamantcheese.chan.core.presenter.ImageReencodingPresenter;
@@ -91,16 +89,18 @@ public class BitmapUtils {
         Bitmap newBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
         bitmap.recycle();
 
-        if (imageOptions.blur && rs != null) {
-            Allocation input = Allocation.createFromBitmap(rs, newBitmap);
-            Allocation output = Allocation.createTyped(rs, input.getType());
-            ScriptIntrinsicBlur script = ScriptIntrinsicBlur.create(rs, Element.U8_4(rs));
-            script.setRadius(16f);
-            script.setInput(input);
-            script.forEach(output);
-            output.copyTo(newBitmap);
-            input.destroy();
-            output.destroy();
+        if (imageOptions.blur) {
+            // Simple blur via downscale then upscale (replaces removed RenderScript)
+            int w = newBitmap.getWidth();
+            int h = newBitmap.getHeight();
+            int smallW = Math.max(1, w / 10);
+            int smallH = Math.max(1, h / 10);
+            Bitmap small = Bitmap.createScaledBitmap(newBitmap, smallW, smallH, true);
+            Bitmap blurred = Bitmap.createScaledBitmap(small, w, h, true);
+            small.recycle();
+            Canvas c = new Canvas(newBitmap);
+            c.drawBitmap(blurred, 0, 0, null);
+            blurred.recycle();
         }
 
         File tempFile = null;

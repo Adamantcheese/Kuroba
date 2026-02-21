@@ -16,7 +16,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.github.adamantcheese.chan"
     android:installLocation="auto">
 
     <uses-permission android:name="android.permission.INTERNET" />
