@@ -5,11 +5,8 @@ import static com.github.adamantcheese.chan.utils.BitmapUtils.decode;
 
 import android.content.Context;
 import android.graphics.*;
-import android.os.Build;
 import android.text.TextPaint;
 import android.util.TypedValue;
-
-import androidx.renderscript.RenderScript;
 
 import com.github.adamantcheese.chan.R;
 import com.github.adamantcheese.chan.core.net.NetUtilsClasses;
@@ -18,8 +15,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BitmapRepository {
-    public static RenderScript rs;
-
     public static Bitmap youtubeIcon;
     public static Bitmap streamableIcon;
     public static Bitmap clypIcon;
@@ -50,10 +45,6 @@ public class BitmapRepository {
     public static ResourceBitmap xmasHat;
 
     public static void initialize(Context c) {
-        try {
-            rs = RenderScript.create(c);
-        } catch (Throwable ignored) {}
-
         youtubeIcon = decode(c, R.drawable.youtube_icon);
         streamableIcon = decode(c, R.drawable.streamable_icon);
         clypIcon = decode(c, R.drawable.clyp_icon);
@@ -88,12 +79,6 @@ public class BitmapRepository {
     }
 
     public static void cleanup() {
-        if (rs != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                RenderScript.releaseAllContexts();
-            }
-            rs.destroy();
-        }
     }
 
     public static class ResourceBitmap {

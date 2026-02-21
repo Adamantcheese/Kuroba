@@ -23,7 +23,6 @@ import static com.github.adamantcheese.chan.utils.AndroidUtils.openLinkInBrowser
 import static com.github.adamantcheese.chan.utils.AndroidUtils.shareLink;
 
 import android.content.Context;
-import android.nfc.*;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.widget.ImageView;
@@ -56,7 +55,7 @@ import okhttp3.HttpUrl;
 public abstract class ThreadController
         extends Controller
         implements ThreadLayout.ThreadLayoutCallback, ImageViewerController.ImageViewerCallback,
-                   ToolbarNavigationController.ToolbarSearchCallback, NfcAdapter.CreateNdefMessageCallback,
+                   ToolbarNavigationController.ToolbarSearchCallback,
                    ThreadSlideController.SlideChangeListener {
     protected ThreadLayout threadLayout;
 
@@ -140,28 +139,6 @@ public abstract class ThreadController
         threadLayout.getPresenter().requestData();
     }
 
-    @Override
-    public NdefMessage createNdefMessage(NfcEvent event) {
-        Loadable loadable = getLoadable();
-        String url = null;
-        NdefMessage message = null;
-
-        if (loadable != null) {
-            url = loadable.desktopUrl();
-        }
-
-        if (url != null) {
-            try {
-                Logger.d(this, "Pushing url " + url + " to android beam");
-                NdefRecord record = NdefRecord.createUri(url);
-                message = new NdefMessage(new NdefRecord[]{record});
-            } catch (IllegalArgumentException e) {
-                Logger.e(this, "NdefMessage create error", e);
-            }
-        }
-
-        return message;
-    }
 
     @Override
     public void openReportController(final Post post) {

@@ -246,11 +246,11 @@ public class ImageOptionsController
 
     @Override
     public CompressFormat getReencodeFormat() {
-        switch (radioGroup.getCheckedRadioButtonId()) {
-            case R.id.reencode_image_as_jpeg:
-                return JPEG;
-            case R.id.reencode_image_as_png:
-                return PNG;
+        int checkedId = radioGroup.getCheckedRadioButtonId();
+        if (checkedId == R.id.reencode_image_as_jpeg) {
+            return JPEG;
+        } else if (checkedId == R.id.reencode_image_as_png) {
+            return PNG;
         }
         return imageFormat;
     }

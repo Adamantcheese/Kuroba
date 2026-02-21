@@ -71,8 +71,8 @@ class MultiImageViewGestureDetector(
         return false
     }
 
-    override fun onFling(e1: MotionEvent, e2: MotionEvent, vx: Float, vy: Float): Boolean {
-        if (!ChanSettings.imageViewerGestures.get()) {
+    override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+        if (!ChanSettings.imageViewerGestures.get() || e1 == null) {
             return false
         }
 
